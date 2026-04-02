@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Livraria</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Livraria</h1>
+
+<form method="POST">
+    Gênero: <input type="text" name="genero"><br>
+    Ano: <input type="text" name="ano"><br>
+    <button type="submit">Buscar</button>
+</form>
+
+{% if mensagem %}
+    <p style="color:red">{{ mensagem }}</p>
+{% endif %}
+
+<ul>
+{% for livro in livros %}
+    <li>{{ livro.titulo }} - {{ livro.genero }} ({{ livro.ano }})</li>
+{% endfor %}
+</ul>
+
+</body>
+</html>
